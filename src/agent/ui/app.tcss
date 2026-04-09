@@ -1,0 +1,220 @@
+/* Coding Agent — Dark theme, neutral grays. */
+
+Screen {
+    layout: vertical;
+    background: $background;
+}
+
+/* Kill Textual default Input chrome */
+Input {
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+Input:focus {
+    background: transparent;
+    border: none;
+}
+
+/* Kill Textual default TextArea chrome */
+TextArea {
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+TextArea:focus {
+    background: transparent;
+    border: none;
+}
+PromptTextArea {
+    background: transparent;
+    border: none;
+    padding: 0;
+}
+PromptTextArea:focus {
+    background: transparent;
+    border: none;
+}
+
+/* ─── Chat area ─── */
+
+#chat-panel {
+    height: 1fr;
+    scrollbar-size-vertical: 1;
+    padding: 0 2;
+}
+
+/* Default: no margin between blocks (tight within a turn) */
+#chat-panel > Static {
+    height: auto;
+    margin: 0;
+    padding: 0;
+}
+
+/* 1-line spacer at turn boundaries (between user prompt → assistant) */
+#chat-panel > .turn-start {
+    height: 1;
+}
+
+/* 1-line gap before tool results (separate "message" in Claude Code) */
+#chat-panel > .msg-result {
+    margin: 1 0 0 0;
+}
+
+/* 1-line gap before user prompts (separates from previous turn) */
+#chat-panel > .user-msg {
+    margin: 1 0 0 0;
+}
+
+/* 1-line gap before completion status */
+#chat-panel > .msg-done {
+    margin: 1 0 0 0;
+}
+
+/* ─── Tool progress panel ─── */
+
+ToolProgressPanel {
+    dock: bottom;
+    height: auto;
+    max-height: 5;
+    padding: 0 2;
+    display: none;
+}
+
+ToolProgressPanel.visible {
+    display: block;
+}
+
+/* ─── Tool call block (inline in chat) ─── */
+
+ToolCallBlock {
+    height: auto;
+    margin: 0;
+    padding: 0;
+}
+
+/* ─── Status bar ─── */
+
+#status-bar {
+    dock: bottom;
+    height: 1;
+    background: $surface;
+    color: $text-muted;
+    padding: 0 2;
+}
+
+/* ─── Input area ─── */
+
+#input-area {
+    dock: bottom;
+    height: auto;
+    min-height: 1;
+    max-height: 5;
+    padding: 1 2;
+    background: $background;
+}
+
+/* ─── Scrub bar ─── */
+
+#scrub-bar {
+    dock: bottom;
+    height: 1;
+    padding: 0 2;
+    background: $surface;
+    display: none;
+}
+
+ScrubBar.visible {
+    display: block;
+}
+
+/* ─── Permission dialog ─── */
+
+PermissionDialog {
+    dock: bottom;
+    height: auto;
+    max-height: 12;
+    padding: 0 2;
+    background: $background;
+}
+
+/* ─── Modals ─── */
+
+HistorySearch {
+    dock: bottom;
+    height: auto;
+    max-height: 12;
+    background: $surface;
+    padding: 0 2;
+}
+
+HistorySearch .search-title {
+    color: $accent;
+    text-style: bold;
+}
+
+HistorySearch .search-item {
+    height: 1;
+}
+
+HistorySearch .search-item-selected {
+    height: 1;
+    background: $boost;
+}
+
+HistorySearch Input {
+    background: $background;
+    border: none;
+    padding: 0 1;
+    margin: 0 0 1 0;
+}
+
+FuzzyPicker {
+    dock: bottom;
+    height: auto;
+    max-height: 12;
+    background: $surface;
+    padding: 0 2;
+}
+
+/* ─── Transcript modal ─── */
+
+TranscriptModal {
+    dock: bottom;
+    height: 100%;
+    padding: 1 2;
+    display: none;
+}
+
+TranscriptModal.visible {
+    display: block;
+}
+
+TranscriptModal .transcript-title {
+    color: $accent;
+    text-style: bold;
+    margin-bottom: 1;
+}
+
+/* ─── Background task status ─── */
+
+BackgroundTaskStatus {
+    dock: bottom;
+    height: auto;
+    max-height: 3;
+    color: $text-muted;
+    padding: 0 2;
+    display: none;
+}
+
+BackgroundTaskStatus.visible {
+    display: block;
+}
+
+/* ─── Spinner ─── */
+
+#chat-spinner {
+    height: auto;
+    margin: 0;
+    padding: 0;
+}

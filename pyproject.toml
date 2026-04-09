@@ -1,0 +1,43 @@
+[project]
+name = "coding-agent"
+version = "0.1.0"
+description = "A coding agent with Lua-scriptable hooks"
+readme = "README.md"
+authors = [
+    { name = "Henry Wong", email = "henry.hs.wong@crypto.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "anthropic>=0.52",
+    "lupa>=2.2",
+    "pydantic>=2.0",
+    "textual>=3.0",
+    "rich>=13.0",
+    "httpx>=0.27",
+    "html2text>=2024.2",
+]
+
+[project.optional-dependencies]
+dev = [
+    "textual-dev>=1.0",
+]
+
+[project.scripts]
+agent = "agent.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/agent"]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.2",
+    "pytest-asyncio>=0.24",
+]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
